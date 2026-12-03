@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.compiled
+schemas/gschemas.compiled
+*.shell-extension.zip
+.DS_Store
+*.swp
+*~

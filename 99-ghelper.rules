@@ -1,0 +1,16 @@
+# Udev rules for G-Helper Linux
+# Grants members of the 'users' and 'wheel'/'sudo' group write access to ASUS WMI sysfs attributes
+# and battery charge threshold without requiring root or polkit elevation.
+
+# Thermal performance mode (Silent / Balanced / Turbo)
+ACTION=="add|change", SUBSYSTEM=="platform", DRIVERS=="asus-nb-wmi", ATTR{throttle_thermal_policy}!="", MODE="0666"
+
+# Battery charge limit threshold (60%, 80%, 100%)
+ACTION=="add|change", SUBSYSTEM=="power_supply", ATTR{charge_control_end_threshold}!="", MODE="0666"
+
+# Keyboard backlight brightness
+ACTION=="add|change", SUBSYSTEM=="leds", KERNEL=="asus::kbd_backlight", ATTR{brightness}!="", MODE="0666"
+
+# ACPI platform profile
+ACTION=="add|change", SUBSYSTEM=="acpi", KERNEL=="platform_profile", ATTR{platform_profile}!="", MODE="0666"
+

@@ -1,0 +1,14 @@
+[Unit]
+Description=G-Helper Linux Background Daemon & State Manager
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/athmapriyan/myfiles/prijects/g-helper/linux/run.py --overlay
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
+

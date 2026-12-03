@@ -1,0 +1,28 @@
+/* Touchscreen Toggle Stylesheet */
+
+.touchscreen-toggle-panel-button {
+    -natural-hpadding: 6px;
+    -minimum-hpadding: 6px;
+}
+
+.touchscreen-toggle-indicator-icon {
+    icon-size: 16px;
+}
+
+.touchscreen-quick-toggle-menu .header-box {
+    padding: 8px 12px;
+}
+
+.touchscreen-device-info-label {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #9a9996;
+    padding: 4px 16px;
+}
+
+.touchscreen-device-status-label {
+    font-size: 0.8em;
+    color: #77767b;
+    padding: 0 16px 8px 16px;
+}
+

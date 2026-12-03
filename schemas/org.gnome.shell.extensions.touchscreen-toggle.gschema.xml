@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="touchscreen-toggle">
+  <schema id="org.gnome.shell.extensions.touchscreen-toggle" path="/org/gnome/shell/extensions/touchscreen-toggle/">
+    <key name="touchscreen-enabled" type="b">
+      <default>true</default>
+      <summary>Touchscreen enabled state</summary>
+      <description>Whether touchscreen input is currently allowed or blocked.</description>
+    </key>
+    <key name="block-touch" type="b">
+      <default>true</default>
+      <summary>Block finger touch</summary>
+      <description>Whether finger touch events and gestures are blocked when disabled.</description>
+    </key>
+    <key name="block-stylus" type="b">
+      <default>false</default>
+      <summary>Block pen and stylus</summary>
+      <description>Whether pen and active/passive stylus inputs are blocked when disabled.</description>
+    </key>
+    <key name="show-quick-toggle" type="b">
+      <default>true</default>
+      <summary>Show Quick Settings tile</summary>
+      <description>Show a toggle tile in GNOME Shell Quick Settings menu.</description>
+    </key>
+    <key name="show-panel-indicator" type="b">
+      <default>true</default>
+      <summary>Show top panel indicator</summary>
+      <description>Show an icon in the top panel.</description>
+    </key>
+    <key name="panel-indicator-always" type="b">
+      <default>false</default>
+      <summary>Always show panel indicator</summary>
+      <description>If true, show indicator always. If false, show only when touchscreen is disabled.</description>
+    </key>
+    <key name="show-osd" type="b">
+      <default>true</default>
+      <summary>Show OSD badge</summary>
+      <description>Show an on-screen display badge when toggling touchscreen.</description>
+    </key>
+    <key name="toggle-shortcut" type="as">
+      <default>['&lt;Super&gt;&lt;Alt&gt;t']</default>
+      <summary>Toggle keyboard shortcut</summary>
+      <description>Keybinding to toggle touchscreen state.</description>
+    </key>
+  </schema>
+</schemalist>
+

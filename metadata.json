@@ -1,0 +1,17 @@
+{
+  "name": "Touchscreen Toggle",
+  "description": "Quickly toggle your laptop touchscreen on and off from GNOME Quick Settings, the top panel, or via keyboard shortcut. Works seamlessly on Wayland and X11 without requiring root privileges.",
+  "uuid": "touchscreen-toggle@athmapriyan",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.touchscreen-toggle",
+  "gettext-domain": "touchscreen-toggle",
+  "version": 1
+}
+

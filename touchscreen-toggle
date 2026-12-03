@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# touchscreen-toggle: CLI helper for Touchscreen Toggle GNOME Extension
+# Usage:
+#   touchscreen-toggle [status|toggle|on|off]
+
+set -e
+
+SCHEMA="org.gnome.shell.extensions.touchscreen-toggle"
+KEY="touchscreen-enabled"
+DBUS_DEST="org.gnome.Shell"
+DBUS_PATH="/org/gnome/Shell/Extensions/TouchscreenToggle"
+DBUS_IFACE="org.gnome.Shell.Extensions.TouchscreenToggle"
+
+# Formatting
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+BLUE='\033[0;34m'
+YELLOW='\033[1;33m'
+BOLD='\033[1m'
+NC='\033[0m'
+
+get_status_gsettings() {
+    val=$(gsettings get "$SCHEMA" "$KEY" 2>/dev/null || echo "unknown")
+    echo "$val"
+}
+
+set_status_gsettings() {
+    gsettings set "$SCHEMA" "$KEY" "$1"
+}
+
+call_dbus_toggle() {
+    gdbus call --session --dest "$DBUS_DEST" --object-path "$DBUS_PATH" --method "$DBUS_IFACE.Toggle" 2>/dev/null || return 1
+}
+
+call_dbus_set() {
+    gdbus call --session --dest "$DBUS_DEST" --object-path "$DBUS_PATH" --method "$DBUS_IFACE.SetEnabled" "$1" 2>/dev/null || return 1
+}
+
+find_hardware() {
+    if [ -f /proc/bus/input/devices ]; then
+        grep -E 'N: Name=.*(touch|WDHT|2575:092E)' /proc/bus/input/devices | grep -vi 'touchpad' | sed 's/N: Name=//g' | tr -d '"' | sed 's/^[ \t]*/  • /' || true
+    fi
+}
+
+cmd="${1:-toggle}"
+
+case "$cmd" in
+    on|enable|true|1)
+        if ! call_dbus_set true >/dev/null 2>&1; then
+            set_status_gsettings true
+        fi
+        echo -e "${GREEN}✓ Touchscreen Enabled${NC}"
+        ;;
+    off|disable|false|0)
+        if ! call_dbus_set false >/dev/null 2>&1; then
+            set_status_gsettings false
+        fi
+        echo -e "${RED}✗ Touchscreen Disabled${NC}"
+        ;;
+    toggle)
+        res=$(call_dbus_toggle 2>/dev/null || true)
+        if [[ "$res" =~ "true" ]]; then
+            echo -e "${GREEN}✓ Touchscreen Enabled${NC}"
+        elif [[ "$res" =~ "false" ]]; then
+            echo -e "${RED}✗ Touchscreen Disabled${NC}"
+        else
+            # Fallback to gsettings toggle
+            current=$(get_status_gsettings)
+            if [ "$current" = "true" ]; then
+                set_status_gsettings false
+                echo -e "${RED}✗ Touchscreen Disabled${NC}"
+            else
+                set_status_gsettings true
+                echo -e "${GREEN}✓ Touchscreen Enabled${NC}"
+            fi
+        fi
+        ;;
+    status)
+        current=$(get_status_gsettings)
+        echo -e "${BOLD}Touchscreen Status:${NC}"
+        if [ "$current" = "true" ]; then
+            echo -e "  State:   ${GREEN}${BOLD}ENABLED${NC}"
+        elif [ "$current" = "false" ]; then
+            echo -e "  State:   ${RED}${BOLD}DISABLED${NC}"
+        else
+            echo -e "  State:   ${YELLOW}Unknown / Extension not initialized${NC}"
+        fi
+        
+        echo -e "\n${BOLD}Detected Touch Hardware:${NC}"
+        hw=$(find_hardware)
+        if [ -n "$hw" ]; then
+            echo "$hw"
+        else
+            echo "  • Generic / Unknown touch device"
+        fi
+
+        echo -e "\n${BOLD}Settings:${NC}"
+        echo "  Block Touch:  $(gsettings get $SCHEMA block-touch 2>/dev/null || echo 'true')"
+        echo "  Block Stylus: $(gsettings get $SCHEMA block-stylus 2>/dev/null || echo 'false')"
+        echo "  Shortcut:     $(gsettings get $SCHEMA toggle-shortcut 2>/dev/null || echo '[\"<Super><Alt>t\"]')"
+        ;;
+    *)
+        echo -e "${BOLD}Usage:${NC} $0 [on | off | toggle | status]"
+        exit 1
+        ;;
+esac
+

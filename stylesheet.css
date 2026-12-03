@@ -1,0 +1,43 @@
+/* Face Unlock HUD Animation Styles */
+
+.face-hud-container {
+  spacing: 8px;
+}
+
+.face-hud-avatar-box {
+  border-radius: 999px;
+  background-color: rgba(10, 16, 26, 0.85);
+  box-shadow: 0 4px 20px rgba(0, 229, 255, 0.4);
+  border: 2px solid rgba(0, 229, 255, 0.6);
+  padding: 6px;
+}
+
+.face-hud-title {
+  color: #00e5ff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+.face-hud-title-success {
+  color: #00e676;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+}
+
+.face-hud-subtitle {
+  color: #b0bec5;
+  font-size: 11px;
+}
+
+/* Topbar indicator */
+.face-topbar-box {
+  padding: 0 4px;
+}
+
+.face-topbar-label {
+  color: #00e5ff;
+  font-weight: bold;
+  font-size: 11px;
+}

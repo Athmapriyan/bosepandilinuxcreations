@@ -1,0 +1,8 @@
+{
+  "uuid": "face-scan@athmapriyan",
+  "name": "Face Unlock HUD Animation",
+  "description": "Futuristic IR Face Recognition HUD animation on lockscreen and top-bar during Howdy authentication.",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "version": 1,
+  "url": ""
+}

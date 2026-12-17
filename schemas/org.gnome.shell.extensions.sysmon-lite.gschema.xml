@@ -3,7 +3,7 @@
   <schema id="org.gnome.shell.extensions.sysmon-lite"
           path="/org/gnome/shell/extensions/sysmon-lite/">
 
-    <!-- ── General ─────────────────────────────────────── -->
+    <!-- General -->
     <key name="update-interval" type="i">
       <default>3</default>
       <summary>Update interval (seconds)</summary>
@@ -19,55 +19,37 @@
       <summary>Panel order index</summary>
     </key>
 
-    <!-- ── Visibility toggles ──────────────────────────── -->
-    <key name="show-cpu" type="b">
+    <key name="font-size" type="i">
+      <default>11</default>
+      <summary>Label font size (px)</summary>
+    </key>
+
+    <key name="compact-mode" type="b">
       <default>true</default>
-      <summary>Show CPU usage</summary>
+      <summary>Compact top-bar labels</summary>
     </key>
 
-    <key name="show-ram" type="b">
-      <default>true</default>
-      <summary>Show RAM usage</summary>
-    </key>
+    <!-- Top-bar visibility -->
+    <key name="topbar-cpu" type="b"><default>true</default><summary>Show CPU in top bar</summary></key>
+    <key name="topbar-ram" type="b"><default>true</default><summary>Show RAM in top bar</summary></key>
+    <key name="topbar-gpu" type="b"><default>false</default><summary>Show GPU in top bar</summary></key>
+    <key name="topbar-temp" type="b"><default>true</default><summary>Show temperature in top bar</summary></key>
+    <key name="topbar-fan" type="b"><default>false</default><summary>Show fan speed in top bar</summary></key>
+    <key name="topbar-watts" type="b"><default>false</default><summary>Show power draw in top bar</summary></key>
+    <key name="topbar-net" type="b"><default>true</default><summary>Show network speed in top bar</summary></key>
+    <key name="topbar-bat" type="b"><default>true</default><summary>Show battery in top bar</summary></key>
 
-    <key name="show-temp" type="b">
-      <default>true</default>
-      <summary>Show temperature</summary>
-    </key>
+    <!-- Dropdown visibility -->
+    <key name="dropdown-cpu" type="b"><default>true</default><summary>Show CPU in dropdown</summary></key>
+    <key name="dropdown-ram" type="b"><default>true</default><summary>Show RAM in dropdown</summary></key>
+    <key name="dropdown-gpu" type="b"><default>true</default><summary>Show GPU in dropdown</summary></key>
+    <key name="dropdown-temp" type="b"><default>true</default><summary>Show temperature in dropdown</summary></key>
+    <key name="dropdown-fan" type="b"><default>true</default><summary>Show fan speed in dropdown</summary></key>
+    <key name="dropdown-watts" type="b"><default>true</default><summary>Show power draw in dropdown</summary></key>
+    <key name="dropdown-net" type="b"><default>true</default><summary>Show network speed in dropdown</summary></key>
+    <key name="dropdown-bat" type="b"><default>true</default><summary>Show battery in dropdown</summary></key>
 
-    <key name="show-battery" type="b">
-      <default>true</default>
-      <summary>Show battery info</summary>
-    </key>
-
-    <key name="show-watts" type="b">
-      <default>true</default>
-      <summary>Show real-time power consumption in Watts</summary>
-    </key>
-
-    <key name="show-gpu" type="b">
-      <default>true</default>
-      <summary>Show GPU frequency</summary>
-    </key>
-
-    <key name="show-fan" type="b">
-      <default>true</default>
-      <summary>Show fan speed</summary>
-    </key>
-
-    <!-- ── CPU ─────────────────────────────────────────── -->
-    <key name="cpu-warn-threshold" type="i">
-      <default>85</default>
-      <summary>CPU warning threshold (%)</summary>
-    </key>
-
-    <!-- ── RAM ─────────────────────────────────────────── -->
-    <key name="ram-warn-threshold" type="i">
-      <default>85</default>
-      <summary>RAM warning threshold (%)</summary>
-    </key>
-
-    <!-- ── Temperature ─────────────────────────────────── -->
+    <!-- Sensor paths and units -->
     <key name="temp-sensor-path" type="s">
       <default>'auto'</default>
       <summary>Temperature sensor path</summary>
@@ -78,85 +60,19 @@
       <summary>Temperature unit (C or F)</summary>
     </key>
 
-    <key name="temp-warn-threshold" type="i">
-      <default>80</default>
-      <summary>Temperature warning threshold (°C)</summary>
-    </key>
-
-    <!-- ── Battery & Power ─────────────────────────────── -->
-    <key name="battery-path" type="s">
-      <default>'/sys/class/power_supply/BAT0'</default>
-      <summary>Battery sysfs path</summary>
-    </key>
-
-    <key name="battery-low-threshold" type="i">
-      <default>20</default>
-      <summary>Battery low threshold (%)</summary>
-    </key>
-
-    <key name="watts-warn-threshold" type="d">
-      <default>35.0</default>
-      <summary>High wattage warning threshold (Watts)</summary>
-    </key>
-
-    <!-- ── GPU ─────────────────────────────────────────── -->
     <key name="gpu-freq-path" type="s">
       <default>'auto'</default>
       <summary>GPU frequency sysfs path</summary>
     </key>
 
-    <!-- ── Fan ─────────────────────────────────────────── -->
     <key name="fan-hwmon-path" type="s">
       <default>'auto'</default>
       <summary>Fan hwmon base path</summary>
     </key>
 
-    <!-- ── Trackpad / Scroll ───────────────────────────── -->
-    <key name="trackpad-speed" type="d">
-      <default>0.0</default>
-      <summary>Trackpad pointer &amp; scroll calibration speed (-1.0 to 1.0)</summary>
-    </key>
-
-    <key name="trackpad-natural-scroll" type="b">
-      <default>true</default>
-      <summary>Touchpad natural scrolling direction</summary>
-    </key>
-
-    <!-- ── System Transparency & Dynamic Blur ───────────── -->
-    <key name="enable-transparency-blur" type="b">
-      <default>false</default>
-      <summary>Enable full-system balanced transparency with dynamic background blur</summary>
-    </key>
-
-    <key name="blur-radius" type="i">
-      <default>30</default>
-      <summary>Dynamic blur radius (pixels)</summary>
-    </key>
-
-    <key name="blur-brightness" type="d">
-      <default>0.85</default>
-      <summary>Blur brightness factor (0.5 to 1.0 for legibility)</summary>
-    </key>
-
-    <key name="transparency-opacity" type="d">
-      <default>0.65</default>
-      <summary>System panel and popup transparency alpha opacity (0.2 to 0.9)</summary>
-    </key>
-
-    <!-- ── Appearance ──────────────────────────────────── -->
-    <key name="use-icons" type="b">
-      <default>true</default>
-      <summary>Use emoji/icon prefixes</summary>
-    </key>
-
-    <key name="font-size" type="i">
-      <default>11</default>
-      <summary>Label font size (px)</summary>
-    </key>
-
-    <key name="compact-mode" type="b">
-      <default>false</default>
-      <summary>Compact mode</summary>
+    <key name="battery-path" type="s">
+      <default>'/sys/class/power_supply/BAT0'</default>
+      <summary>Battery sysfs path</summary>
     </key>
 
   </schema>

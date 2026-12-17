@@ -1,4 +1,4 @@
-/* SysMon Lite v5 – top-bar + popup styling */
+/* SysMon Lite v6 – Clean Monochrome Compact Styling */
 
 .sysmon-container {
   spacing: 8px;
@@ -6,94 +6,55 @@
 
 .sysmon-label {
   font-weight: 500;
-  color: #e0e0e0;
+  font-variant-numeric: tabular-nums;
   margin: 0 2px;
 }
 
-/* Colour accents for each metric */
-.sysmon-cpu   { color: #8be9fd; }
-.sysmon-ram   { color: #bd93f9; }
-.sysmon-temp  { color: #ffb86c; }
-.sysmon-bat   { color: #50fa7b; }
-.sysmon-gpu   { color: #ff79c6; }
-.sysmon-fan   { color: #6272a4; }
-.sysmon-watts { color: #f1fa8c; }
-
-/* Warning state – shared */
-.sysmon-warn {
-  color: #ff5555;
+/* Compact Dropdown */
+.sysmon-popup-header {
   font-weight: 700;
+  font-size: 12px;
+  padding: 4px 10px;
 }
 
-/* ── Popup ─────────────────────────────────── */
-
-.sysmon-popup-title {
-  font-weight: bold;
-  font-size: 14px;
-  padding: 8px 12px 4px;
+.sysmon-popup-section {
+  font-weight: 600;
+  font-size: 10px;
+  opacity: 0.65;
+  padding: 4px 10px 2px;
 }
 
-.sysmon-popup-section-label {
-  font-weight: bold;
+.sysmon-popup-row-label {
   font-size: 11px;
-  color: #888888;
-  padding: 6px 12px 2px;
+  padding: 1px 10px;
 }
 
-.sysmon-popup-row {
-  padding: 2px 12px;
-  font-size: 12px;
+.sysmon-popup-row-value {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 10px;
+  opacity: 0.9;
 }
 
-.sysmon-popup-value {
-  font-size: 12px;
-  color: #cccccc;
-  min-width: 80px;
-}
-
-.sysmon-popup-value-warn {
-  font-size: 12px;
-  color: #ff5555;
-  font-weight: bold;
-  min-width: 80px;
+.sysmon-profile-box {
+  spacing: 4px;
+  padding: 2px 10px 4px;
 }
 
 .sysmon-profile-btn {
-  margin: 2px 4px;
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
   font-size: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .sysmon-profile-btn-active {
-  background-color: rgba(139, 233, 253, 0.25);
-  color: #8be9fd;
-  font-weight: bold;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 .sysmon-profile-btn-inactive {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #999999;
-}
-
-.sysmon-toggle-row {
-  padding: 2px 12px;
-}
-
-/* Trackpad & Blur controls */
-.sysmon-trackpad-box {
-  padding: 4px 12px 8px;
-  spacing: 8px;
-}
-
-.sysmon-slider-bin {
-  padding: 2px 0;
-  min-width: 140px;
-}
-
-.sysmon-speed-label {
-  font-size: 11px;
-  color: #8be9fd;
-  font-weight: bold;
-  min-width: 45px;
+  opacity: 0.7;
+  background-color: transparent;
 }

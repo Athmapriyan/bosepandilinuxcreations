@@ -1,37 +1,44 @@
 #!/bin/bash
-# install.sh – Install SysMon Lite v3 GNOME Shell extension
+# install.sh – Build Rust backend and install SysMon Lite v2.0.0
 set -e
 
 EXT_UUID="sysmon@athmapriyan"
 SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
 DEST_DIR="$HOME/.local/share/gnome-shell/extensions/$EXT_UUID"
 
-echo "📦 Installing SysMon Lite v3..."
+# Make sure cargo is found if installed via rustup
+if [ -d "$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin" ]; then
+    export PATH="$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$PATH"
+fi
+if [ -d "$HOME/.cargo/bin" ]; then
+    export PATH="$HOME/.cargo/bin:$PATH"
+fi
 
-mkdir -p "$DEST_DIR/schemas"
-cp "$SRC_DIR/metadata.json"  "$DEST_DIR/"
-cp "$SRC_DIR/extension.js"   "$DEST_DIR/"
-cp "$SRC_DIR/stylesheet.css" "$DEST_DIR/"
-cp "$SRC_DIR/prefs.js"       "$DEST_DIR/"
-cp "$SRC_DIR/schemas/"*.xml  "$DEST_DIR/schemas/"
+echo "Building Rust telemetry core (sysmon-core)..."
+if command -v cargo >/dev/null 2>&1; then
+    (cd "$SRC_DIR/rust" && cargo build --release)
+    mkdir -p "$SRC_DIR/bin"
+    cp "$SRC_DIR/rust/target/release/sysmon-core" "$SRC_DIR/bin/sysmon-core"
+elif [ ! -x "$SRC_DIR/bin/sysmon-core" ]; then
+    echo "Error: cargo not found and no prebuilt bin/sysmon-core present." >&2
+    exit 1
+fi
 
-echo "🔧 Compiling GSettings schema..."
+echo "Installing SysMon Lite v2.0.0..."
+mkdir -p "$DEST_DIR/schemas" "$DEST_DIR/bin"
+cp "$SRC_DIR/metadata.json"   "$DEST_DIR/"
+cp "$SRC_DIR/extension.js"    "$DEST_DIR/"
+cp "$SRC_DIR/stylesheet.css"  "$DEST_DIR/"
+cp "$SRC_DIR/prefs.js"        "$DEST_DIR/"
+cp "$SRC_DIR/bin/sysmon-core" "$DEST_DIR/bin/"
+chmod +x "$DEST_DIR/bin/sysmon-core"
+cp "$SRC_DIR/schemas/"*.xml   "$DEST_DIR/schemas/"
+
+echo "Compiling GSettings schema..."
 glib-compile-schemas "$DEST_DIR/schemas/"
-
-echo "✅ Files installed to $DEST_DIR"
 
 gnome-extensions enable "$EXT_UUID" 2>/dev/null || true
 
-echo ""
-echo "🎉 SysMon Lite v3 installed!"
-echo ""
-echo "What's new:"
-echo "  • 🎮 GPU frequency (Intel Arc 130T/140T)"
-echo "  • 🌀 Fan speed (CPU + GPU fans)"
-echo "  • 🔇⚖️🚀 Performance profile switcher (quiet/balanced/performance)"
-echo "  • Toggles in the popup menu — click to show/hide metrics"
-echo "  • Cleaner popup layout"
-echo ""
-echo "To activate:   Log out and back in (or Alt+F2 → r on X11)"
-echo "To settings:   gnome-extensions prefs $EXT_UUID"
-echo "To uninstall:  gnome-extensions uninstall $EXT_UUID"
+echo "SysMon Lite v2.0.0 installed to $DEST_DIR"
+echo "Log out and back in (Wayland) or press Alt+F2 -> r (X11) to reload."
+echo "Preferences: gnome-extensions prefs $EXT_UUID"

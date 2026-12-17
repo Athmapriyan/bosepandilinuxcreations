@@ -1,9 +1,10 @@
 {
   "uuid": "sysmon@athmapriyan",
   "name": "SysMon Lite",
-  "description": "Lightweight system monitor: CPU, RAM, GPU, temp, fan, power (Watts), battery time remaining, ASUS performance profiles, trackpad scroll & speed calibration, and balanced system transparency with dynamic blur.",
+  "description": "Lightweight Rust-backed system monitor in the top bar with compact dropdown details: CPU, RAM, GPU, temperature, fans, power draw (Watts), network speed, and battery time remaining. Independently configurable top-bar and dropdown visibility.",
   "shell-version": ["46", "47", "48", "49", "50"],
-  "version": 5,
+  "version": 6,
+  "version-name": "2.0.0",
   "settings-schema": "org.gnome.shell.extensions.sysmon-lite",
-  "url": ""
+  "url": "https://github.com/Athmapriyan/bosepandilinuxcreations/tree/sysmon-lite"
 }

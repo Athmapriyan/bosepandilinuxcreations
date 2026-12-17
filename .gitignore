@@ -4,6 +4,8 @@ __pycache__/
 *.compiled
 schemas/gschemas.compiled
 *.shell-extension.zip
+rust/target/
+bin/
 .DS_Store
 *.swp
 *~
